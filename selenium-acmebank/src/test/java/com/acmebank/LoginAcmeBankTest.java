@@ -14,6 +14,7 @@ import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class LoginAcmeBankTest {
 
@@ -56,5 +57,18 @@ public class LoginAcmeBankTest {
         WebElement mensaje = driver.findElement(By.id("mensaje"));
         assertEquals("Bienvenido, admin", mensaje.getText());
         assertTrue(mensaje.getAttribute("class").contains("success"));
+    }
+
+    @Test
+    void escenario2_credencialesInvalidas() {
+        driver.get(urlLogin);
+
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("clave_incorrecta");
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertFalse(mensaje.getText().isBlank());
+        assertTrue(mensaje.getAttribute("class").contains("error"));
     }
 }
