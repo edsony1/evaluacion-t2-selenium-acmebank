@@ -1,13 +1,19 @@
 package com.acmebank;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.nio.file.Path;
 import java.time.Duration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginAcmeBankTest {
 
@@ -26,9 +32,29 @@ public class LoginAcmeBankTest {
         urlLogin = rutaHtml.toUri().toString();
     }
 
+    @AfterEach
+    void cerrarNavegador() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
     @Test
     void bloqueA_configurarYabrirLogin() {
         driver.get(urlLogin);
         System.out.println("Página cargada: " + driver.getTitle());
+    }
+
+    @Test
+    void escenario1_loginExitoso() {
+        driver.get(urlLogin);
+
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Bienvenido, admin", mensaje.getText());
+        assertTrue(mensaje.getAttribute("class").contains("success"));
     }
 }
