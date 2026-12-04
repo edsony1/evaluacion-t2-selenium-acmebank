@@ -71,4 +71,15 @@ public class LoginAcmeBankTest {
         assertFalse(mensaje.getText().isBlank());
         assertTrue(mensaje.getAttribute("class").contains("error"));
     }
+
+    @Test
+    void escenario3_camposVacios() {
+        driver.get(urlLogin);
+
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Todos los campos son obligatorios", mensaje.getText());
+        assertTrue(mensaje.getAttribute("class").contains("error"));
+    }
 }
